@@ -34,6 +34,13 @@ CREATE TABLE IF NOT EXISTS public.account (
     account_type account_type NOT NULL DEFAULT 'Client'::account_type,
     CONSTRAINT account_pkey PRIMARY KEY (account_id)
 );
+-- Data for table `classification`
+INSERT INTO public.classification (classification_name)
+VALUES ('Custom'),
+    ('Sport'),
+    ('SUV'),
+    ('Truck'),
+    ('Sedan');
 -- Data for table `inventory`
 INSERT INTO public.inventory (
         inv_make,
@@ -227,13 +234,6 @@ VALUES (
         'White',
         5
     );
--- Data for table `classification`
-INSERT INTO public.classification (classification_name)
-VALUES ('Custom'),
-    ('Sport'),
-    ('SUV'),
-    ('Truck'),
-    ('Sedan');
 UPDATE public.inventory
 SET inv_description = REPLACE(
         inv_description,
